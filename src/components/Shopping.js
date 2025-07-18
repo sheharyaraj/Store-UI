@@ -65,6 +65,37 @@ const Shopping = () => {
     }
   };
 
+  const addToCartWithQuantity = (product) => {
+    const quantityInput = document.getElementById(`qty-${product.id}`);
+    const quantity = parseInt(quantityInput.value) || 1;
+    
+    if (quantity > product.inventory) {
+      setMessage('Cannot add more items than available inventory.');
+      return;
+    }
+    
+    const existingItem = cart.find(item => item.productId === product.id);
+    if (existingItem) {
+      const newQuantity = existingItem.quantity + quantity;
+      if (newQuantity <= product.inventory) {
+        updateCartQuantity(product.id, newQuantity);
+      } else {
+        setMessage('Cannot add more items. Insufficient inventory.');
+      }
+    } else {
+      setCart([...cart, {
+        productId: product.id,
+        productName: product.name,
+        unitPrice: product.retailPrice,
+        quantity: quantity,
+        totalPrice: product.retailPrice * quantity
+      }]);
+    }
+    
+    // Reset quantity input
+    quantityInput.value = 1;
+  };
+
   const removeFromCart = (productId) => {
     setCart(cart.filter(item => item.productId !== productId));
   };
@@ -157,27 +188,52 @@ const Shopping = () => {
             />
           </div>
 
-          <div className="products-grid">
+          <div className="products-table">
+            <div className="table-header">
+              <div className="col-name">Product</div>
+              <div className="col-sku">SKU</div>
+              <div className="col-price">Price</div>
+              <div className="col-inventory">Available</div>
+              <div className="col-quantity">Quantity</div>
+              <div className="col-actions">Actions</div>
+            </div>
+            
             {filteredProducts.length === 0 ? (
-              <p>No products found.</p>
+              <div className="no-products">No products found.</div>
             ) : (
               filteredProducts.map(product => (
-                <div key={product.id} className="product-card">
-                  <h4>{product.name}</h4>
-                  <p className="product-description">{product.description}</p>
-                  <div className="product-details">
-                    <p><strong>SKU:</strong> {product.sku || 'N/A'}</p>
-                    <p><strong>Price:</strong> ${product.retailPrice.toFixed(2)}</p>
-                    <p><strong>Available:</strong> {product.inventory}</p>
-                    <p><strong>Category:</strong> {product.categoryName || 'N/A'}</p>
+                <div key={product.id} className="product-row">
+                  <div className="col-name">
+                    <div className="product-info">
+                      <h4>{product.name}</h4>
+                      <p className="product-description">{product.description}</p>
+                      <span className="category">{product.categoryName || 'N/A'}</span>
+                    </div>
                   </div>
-                  <button 
-                    onClick={() => addToCart(product)}
-                    disabled={product.inventory === 0}
-                    className="add-to-cart-btn"
-                  >
-                    {product.inventory === 0 ? 'Out of Stock' : 'Add to Cart'}
-                  </button>
+                  <div className="col-sku">{product.sku || 'N/A'}</div>
+                  <div className="col-price">${product.retailPrice.toFixed(2)}</div>
+                  <div className="col-inventory">{product.inventory}</div>
+                  <div className="col-quantity">
+                    <input
+                      type="number"
+                      min="1"
+                      max={product.inventory}
+                      defaultValue="1"
+                      id={`qty-${product.id}`}
+                      className="quantity-input"
+                      disabled={product.inventory === 0}
+                    />
+                  </div>
+                  <div className="col-actions">
+                    <button
+                      onClick={() => addToCartWithQuantity(product)}
+                      disabled={product.inventory === 0}
+                      className="cart-icon-btn"
+                      title="Add to Cart"
+                    >
+                      🛒 {product.inventory === 0 ? 'Out of Stock' : 'Add to Cart'}
+                    </button>
+                  </div>
                 </div>
               ))
             )}
