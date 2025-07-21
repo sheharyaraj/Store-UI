@@ -21,24 +21,14 @@ const ProductRow = ({
       </div>
       <div className="col-sku">{product.sku || 'N/A'}</div>
       <div className="col-sale-price">
-        <input
-          type="number"
-          step="0.01"
-          min="0"
-          value={getCurrentPrice(product, 'costPrice')}
-          onChange={(e) => onPriceChange(product.id, 'costPrice', e.target.value)}
-          className="price-input"
-        />
+        {product.costPrice !== undefined
+          ? `$${Number(product.costPrice).toFixed(2)}`
+          : 'N/A'}
       </div>
       <div className="col-retail-price">
-        <input
-          type="number"
-          step="0.01"
-          min="0"
-          value={getCurrentPrice(product, 'retailPrice')}
-          onChange={(e) => onPriceChange(product.id, 'retailPrice', e.target.value)}
-          className="price-input"
-        />
+        {product.retailPrice !== undefined
+          ? `$${Number(product.retailPrice).toFixed(2)}`
+          : 'N/A'}
       </div>
       <div className="col-inventory">{product.inventory}</div>
       <div className="col-quantity">
@@ -62,16 +52,6 @@ const ProductRow = ({
           >
             {product.inventory === 0 ? 'Out of Stock' : 'Add'}
           </button>
-          {hasProductChanges(product.id) && (
-            <button
-              onClick={() => onSaveProduct(product.id)}
-              disabled={loading}
-              className="save-product-btn"
-              title="Save Changes for this Product"
-            >
-              {loading ? '...' : 'Save'}
-            </button>
-          )}
         </div>
       </div>
     </div>

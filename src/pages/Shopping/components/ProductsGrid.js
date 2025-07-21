@@ -1,7 +1,7 @@
 import React from 'react';
 import CartItem from './CartItem';
 
-const ProductsGrid = ({ cart, onUpdateQuantity, onRemoveFromCart }) => {
+const ProductsGrid = ({ cart, onUpdateQuantity, onRemoveFromCart, onUpdateRetailPrice }) => {
   if (cart.length === 0) return null;
   return (
     <div className="products-grid-section">
@@ -13,6 +13,7 @@ const ProductsGrid = ({ cart, onUpdateQuantity, onRemoveFromCart }) => {
             item={item}
             onUpdateQuantity={onUpdateQuantity}
             onRemoveFromCart={onRemoveFromCart}
+            onUpdateRetailPrice={onUpdateRetailPrice}
           />
         ))}
       </div>

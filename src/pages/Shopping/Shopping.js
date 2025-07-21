@@ -169,36 +169,19 @@ const Shopping = () => {
     setHasChanges(false);
   };
 
-  const handlePriceChange = (productId, priceType, value) => {
-    const numericValue = parseFloat(value) || 0;
-    const product = products.find(p => p.id === productId);
-    
-    if (!product) return;
-    
-    const originalValue = priceType === 'costPrice' ? product.costPrice : product.retailPrice;
-    
-    setEditedPrices(prev => {
-      const newPrices = { ...prev };
-      
-      if (!newPrices[productId]) {
-        newPrices[productId] = {};
-      }
-      
-      if (numericValue === originalValue) {
-        // Remove the change if it matches original value
-        delete newPrices[productId][priceType];
-        if (Object.keys(newPrices[productId]).length === 0) {
-          delete newPrices[productId];
-        }
-      } else {
-        newPrices[productId][priceType] = numericValue;
-      }
-      
-      // Update hasChanges based on the new state
-      setHasChanges(Object.keys(newPrices).length > 0);
-      
-      return newPrices;
-    });
+  // Update retail price for a cart item
+  const handleUpdateRetailPrice = (productId, newPrice) => {
+    setCart(cart =>
+      cart.map(item =>
+        item.productId === productId
+          ? {
+              ...item,
+              unitPrice: parseFloat(newPrice) || 0,
+              totalPrice: (parseFloat(newPrice) || 0) * item.quantity,
+            }
+          : item
+      )
+    );
   };
 
   const getCurrentPrice = (product, priceType) => {
@@ -352,6 +335,7 @@ const Shopping = () => {
             cart={cart}
             onUpdateQuantity={updateCartQuantity}
             onRemoveFromCart={removeFromCart}
+            onUpdateRetailPrice={handleUpdateRetailPrice}
           />
           <div className="checkout-form-bottom">
             <CheckoutForm
@@ -392,10 +376,10 @@ const Shopping = () => {
           onClose={closeProductsPopup}
           onSaveAll={saveAllChanges}
           onSaveProduct={saveProductChanges}
-          onPriceChange={handlePriceChange}
+          onPriceChange={() => {}}
           onAddToCart={addToCartWithQuantity}
-          getCurrentPrice={getCurrentPrice}
-          hasProductChanges={hasProductChanges}
+          getCurrentPrice={() => {}}
+          hasProductChanges={() => false}
         />
       </div>
     </div>

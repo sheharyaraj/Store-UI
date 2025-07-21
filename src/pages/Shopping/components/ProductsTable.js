@@ -30,13 +30,7 @@ const ProductsTable = ({
           <ProductRow
             key={product.id}
             product={product}
-            editedPrices={editedPrices}
-            loading={loading}
-            onSaveProduct={onSaveProduct}
-            onPriceChange={onPriceChange}
             onAddToCart={onAddToCart}
-            getCurrentPrice={getCurrentPrice}
-            hasProductChanges={hasProductChanges}
           />
         ))
       )}
