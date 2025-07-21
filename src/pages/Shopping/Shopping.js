@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { productService, salesService } from '../../services/apiService';
 import SearchBar from './components/SearchBar';
+import ProductsGrid from './components/ProductsGrid';
 import ProductsModal from './components/ProductsModal';
 import CartSummary from './components/CartSummary';
+import CheckoutForm from './components/CheckoutForm';
 import './Shopping.css';
 
 const Shopping = () => {
@@ -346,19 +348,30 @@ const Shopping = () => {
             onSearchChange={setSearchTerm}
             onLoadProducts={handleLoadProducts}
           />
+          <ProductsGrid
+            cart={cart}
+            onUpdateQuantity={updateCartQuantity}
+            onRemoveFromCart={removeFromCart}
+          />
+          <div className="checkout-form-bottom">
+            <CheckoutForm
+              customerName={customerName}
+              loading={loading}
+              cartLength={cart.length}
+              onCustomerNameChange={setCustomerName}
+              onCheckout={handleCheckout}
+            />
+          </div>
         </div>
 
         {/* Right Column - Cart */}
         <div className="right-column">
           <CartSummary
-            cart={cart}
             customerName={customerName}
             discountPercentage={discountPercentage}
             discountAmount={discountAmount}
             adjustment={adjustment}
             loading={loading}
-            onUpdateQuantity={updateCartQuantity}
-            onRemoveFromCart={removeFromCart}
             onCustomerNameChange={setCustomerName}
             onDiscountPercentageChange={handleDiscountPercentageChange}
             onDiscountAmountChange={handleDiscountAmountChange}

@@ -8,18 +8,18 @@ const CheckoutForm = ({
   onCheckout
 }) => {
   return (
-    <div className="checkout-section">
-      <div className="customer-info">
-        <label>Customer Name:</label>
-        <input
-          type="text"
-          value={customerName}
-          onChange={(e) => onCustomerNameChange(e.target.value)}
-          placeholder="Enter customer name"
-          required
-        />
-      </div>
-      <button 
+    <div className="checkout-section checkout-horizontal">
+      <label htmlFor="customer-name-input" className="customer-label">Customer Name:</label>
+      <input
+        id="customer-name-input"
+        type="text"
+        value={customerName}
+        onChange={(e) => onCustomerNameChange(e.target.value)}
+        placeholder="Enter customer name"
+        required
+        className="customer-input"
+      />
+      <button
         onClick={onCheckout}
         disabled={loading || cartLength === 0}
         className="checkout-btn"

@@ -1,3 +1,105 @@
+.checkout-horizontal {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 16px;
+  width: 100%;
+  justify-content: center;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  margin-top: 40px;
+  max-width: 600px;
+}
+
+.customer-label {
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 0;
+  margin-right: 8px;
+  white-space: nowrap;
+  align-self: center;
+}
+
+.customer-input {
+  width: 340px;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 16px;
+  box-sizing: border-box;
+  min-width: 0;
+  margin-right: 16px;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.customer-input:focus {
+  border-color: #007bff;
+}
+
+@media (max-width: 600px) {
+  .checkout-horizontal {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px 10px 20px 10px;
+    max-width: 100%;
+  }
+  .customer-label {
+    margin-bottom: 4px;
+    margin-right: 0;
+  }
+  .customer-input {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 12px;
+  }
+}
+.checkout-flex-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 16px;
+  width: 100%;
+  justify-content: center;
+}
+
+.customer-info-flex {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.customer-info-flex label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.customer-info-flex input {
+  width: 100%;
+  padding: 8px 10px;
+  
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 15px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+.checkout-form-bottom {
+  margin: 40px auto 0 auto;
+  max-width: 400px;
+  padding: 20px 20px 20px 20px;
+  background: #fff;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 /* Shopping specific styles */
 .shopping-container {
   display: grid;
@@ -389,6 +491,7 @@
 .checkout-section {
   background: white;
   padding: 15px;
+
   border-radius: 5px;
   border: 1px solid #ddd;
 }
