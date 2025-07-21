@@ -16,8 +16,9 @@ const Shopping = () => {
   const [showProductsPopup, setShowProductsPopup] = useState(false);
   const [editedPrices, setEditedPrices] = useState({});
   const [hasChanges, setHasChanges] = useState(false);
-  const [discountPercentage, setDiscountPercentage] = useState(0);
-  const [discountAmount, setDiscountAmount] = useState(0);
+  const [discountPercentage, setDiscountPercentage] = useState('');
+  const [discountAmount, setDiscountAmount] = useState('');
+  const [adjustment, setAdjustment] = useState('');
 
   useEffect(() => {
     loadProducts();
@@ -143,8 +144,8 @@ const Shopping = () => {
       setMessage(`Sale completed successfully! Sale Number: ${saleData.saleNumber}`);
       setCart([]);
       setCustomerName('');
-      setDiscountPercentage(0);
-      setDiscountAmount(0);
+      setDiscountPercentage('');
+      setDiscountAmount('');
       loadProducts(); // Refresh products to update inventory
     } catch (error) {
       setMessage('Error completing sale: ' + (error.response?.data || error.message));
@@ -300,7 +301,9 @@ const Shopping = () => {
 
   const getFinalTotal = () => {
     const subtotal = getSubtotal();
-    return subtotal - discountAmount;
+    const discount = parseFloat(discountAmount) || 0;
+    const adj = parseFloat(adjustment) || 0;
+    return subtotal - discount + adj;
   };
 
   const handleDiscountPercentageChange = (value) => {
@@ -352,12 +355,14 @@ const Shopping = () => {
             customerName={customerName}
             discountPercentage={discountPercentage}
             discountAmount={discountAmount}
+            adjustment={adjustment}
             loading={loading}
             onUpdateQuantity={updateCartQuantity}
             onRemoveFromCart={removeFromCart}
             onCustomerNameChange={setCustomerName}
             onDiscountPercentageChange={handleDiscountPercentageChange}
             onDiscountAmountChange={handleDiscountAmountChange}
+            onAdjustmentChange={setAdjustment}
             onCheckout={handleCheckout}
             getSubtotal={getSubtotal}
             getFinalTotal={getFinalTotal}

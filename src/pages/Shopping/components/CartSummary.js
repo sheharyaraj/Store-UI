@@ -1,4 +1,5 @@
 import React from 'react';
+import CartItem from './CartItem';
 import DiscountCalculator from './DiscountCalculator';
 import CheckoutForm from './CheckoutForm';
 
@@ -7,12 +8,14 @@ const CartSummary = ({
   customerName,
   discountPercentage,
   discountAmount,
+  adjustment,
   loading,
   onUpdateQuantity,
   onRemoveFromCart,
   onCustomerNameChange,
   onDiscountPercentageChange,
   onDiscountAmountChange,
+  onAdjustmentChange,
   onCheckout,
   getSubtotal,
   getFinalTotal
@@ -26,26 +29,12 @@ const CartSummary = ({
         <>
           <div className="cart-items">
             {cart.map(item => (
-              <div key={item.productId} className="cart-item">
-                <div className="item-details">
-                  <h4>{item.productName}</h4>
-                  <p>${item.unitPrice.toFixed(2)} each</p>
-                </div>
-                <div className="quantity-controls">
-                  <button onClick={() => onUpdateQuantity(item.productId, item.quantity - 1)}>-</button>
-                  <span>{item.quantity}</span>
-                  <button onClick={() => onUpdateQuantity(item.productId, item.quantity + 1)}>+</button>
-                </div>
-                <div className="item-total">
-                  ${item.totalPrice.toFixed(2)}
-                </div>
-                <button 
-                  onClick={() => onRemoveFromCart(item.productId)}
-                  className="remove-btn"
-                >
-                  Remove
-                </button>
-              </div>
+              <CartItem
+                key={item.productId}
+                item={item}
+                onUpdateQuantity={onUpdateQuantity}
+                onRemoveFromCart={onRemoveFromCart}
+              />
             ))}
           </div>
 
@@ -58,10 +47,29 @@ const CartSummary = ({
             <DiscountCalculator
               discountPercentage={discountPercentage}
               discountAmount={discountAmount}
+              adjustment={adjustment}
               onDiscountPercentageChange={onDiscountPercentageChange}
               onDiscountAmountChange={onDiscountAmountChange}
+              onAdjustmentChange={onAdjustmentChange}
             />
 
+            <div className="adjustment-section card-like">
+              <h4>Adjustment</h4>
+              <div className="adjustment-field">
+                <label>Amount ($):</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  value={adjustment || ''}
+                  onChange={(e) => onAdjustmentChange(e.target.value)}
+                  className="discount-input"
+                  placeholder="0.00"
+                />
+              </div>
+              <div className="adjustment-hint">
+                <span>Enter a positive or negative value to adjust the total after discount.</span>
+              </div>
+            </div>
             <div className="total-row">
               <h3>Total: ${getFinalTotal().toFixed(2)}</h3>
             </div>
