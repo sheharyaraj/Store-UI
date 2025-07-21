@@ -2,10 +2,10 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import './App.css';
 
-// Import components (we'll create these next)
-import AddLineItems from './components/AddLineItems';
-import AddInventory from './components/AddInventory';
-import Shopping from './components/Shopping';
+// Import pages
+import AddLineItems from './pages/AddLineItems/AddLineItems';
+import AddInventory from './pages/AddInventory/AddInventory';
+import Shopping from './pages/Shopping/Shopping';
 
 function App() {
   return (
