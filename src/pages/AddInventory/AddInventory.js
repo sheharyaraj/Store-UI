@@ -153,7 +153,8 @@ const AddInventory = () => {
                   <tr>
                     <th>Date</th>
                     <th>Product</th>
-                    <th>Quantity Added</th>
+                    <th>Quantity</th>
+                    <th>Type</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -164,7 +165,8 @@ const AddInventory = () => {
                     <tr key={record.id}>
                       <td>{new Date(record.createdDate).toLocaleDateString()}</td>
                       <td>{record.productName}</td>
-                      <td>+{record.quantity}</td>
+                      <td>{record.quantity}</td>
+                      <td>{(record.salesid || record.saleId || record.SaleId) ? "sale" : ""}</td>
                     </tr>
                   ))}
                 </tbody>

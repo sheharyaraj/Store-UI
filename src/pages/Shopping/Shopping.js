@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { productService, salesService } from '../../services/apiService';
+import { productService, salesService, inventoryService } from '../../services/apiService';
 import SearchBar from './components/SearchBar';
 import ProductsGrid from './components/ProductsGrid';
 import ProductsModal from './components/ProductsModal';
@@ -122,10 +122,7 @@ const Shopping = () => {
       return;
     }
 
-    if (!customerName.trim()) {
-      setMessage('Please enter customer name.');
-      return;
-    }
+    // Customer name is now optional; no check required
 
     setLoading(true);
     try {
@@ -142,7 +139,13 @@ const Shopping = () => {
         }))
       };
 
-      await salesService.create(saleData);
+      // Create the sale and get the sale id from the response
+      const saleResponse = await salesService.create(saleData);
+      const saleId = saleResponse.data?.id || saleResponse.data?.saleId || saleResponse.data?.SaleId;
+
+      // Inventory is now handled by the backend when a sale is created.
+      // No need to create inventory records for sales from the frontend.
+
       setMessage(`Sale completed successfully! Sale Number: ${saleData.saleNumber}`);
       setCart([]);
       setCustomerName('');

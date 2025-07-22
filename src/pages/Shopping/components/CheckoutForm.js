@@ -16,7 +16,6 @@ const CheckoutForm = ({
         value={customerName}
         onChange={(e) => onCustomerNameChange(e.target.value)}
         placeholder="Enter customer name"
-        required
         className="customer-input"
       />
       <button
